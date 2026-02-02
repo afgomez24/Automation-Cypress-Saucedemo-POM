@@ -1,54 +1,51 @@
-                                                Cypress E2E Automation Framework – SauceDemo
+# Cypress E2E Automation Framework – SauceDemo
 
-Este proyecto es un framework de automatización E2E desarrollado con Cypress, aplicando buenas prácticas de automatización como Page Object Model (POM), fixtures para datos de prueba, y una estructura modular y mantenible.
+Este proyecto es un framework de automatización E2E desarrollado con **Cypress**, aplicando mejores prácticas como el patrón **Page Object Model (POM)**, uso de **fixtures** para el manejo de datos, y una estructura modular diseñada para ser mantenible y escalable.
 
-El flujo automatizado cubre todo el proceso de compra en la aplicación de pruebas SauceDemo, desde el login hasta la confirmación del pedido.
+El flujo automatizado cubre el proceso completo de compra en la aplicación [SauceDemo](https://www.saucedemo.com/), desde el inicio de sesión hasta la validación del pedido exitoso.
 
-Flujo automatizado
+## 🚀 Flujo Automatizado
+1. **Login**: Autenticación de usuario con credenciales válidas.
+2. **Selección de producto**: Navegación e interacción con el catálogo.
+3. **Carrito de compras**: Gestión de productos seleccionados.
+4. **Checkout (Paso 1)**: Llenado de formulario de información personal.
+5. **Checkout (Paso 2)**: Revisión del resumen de la compra.
+6. **Finalización**: Validación del mensaje de éxito ("Thank you for your order!").
 
-* Login de usuario
-* Selección de producto
-* Agregar producto al carrito
-* Checkout (llenado de formulario)
-* Validación del resumen de compra
-* Finalización de la compra
-* Validación de mensaje de éxito
+## 🏛️ Arquitectura del Proyecto (POM)
+La estructura se basa en la separación de la lógica de negocio y los selectores para facilitar el mantenimiento:
 
-Arquitectura del proyecto
+* **`cypress/e2e/`**: Contiene los casos de prueba, incluyendo `compra-completa.cy.js`.
+* **`cypress/pages/`**: Clases que representan cada página y sus interacciones:
+    * `LoginPage.js`: Acciones de inicio de sesión.
+    * `InventoryPage.js`: Interacciones con el catálogo de productos.
+    * `CartPage.js`: Validación y gestión del carrito.
+    * `CheckoutStepOnePage.js`: Formulario de datos del cliente.
+    * `CheckoutStepTwoPage.js`: Confirmación final del pedido.
+* **`cypress/fixtures/`**: Manejo de datos de prueba dinámicos con `userData.json`.
+* **`cypress/support/`**: Comandos personalizados (`commands.js`) y configuración global (`e2e.js`).
 
-El proyecto está estructurado usando Page Object Model (POM), separando la lógica de negocio de los localizadores, lo que mejora la mantenibilidad y reutilización del código.
+## ⚙️ Integración Continua (CI/CD)
+El proyecto incluye un archivo **`Jenkinsfile`**, lo que permite la ejecución automatizada de las pruebas en pipelines de integración continua.
 
-cypress/
+## 🛠️ Tecnologías Utilizadas
+* **Cypress**: Motor de pruebas.
+* **JavaScript**: Lenguaje de programación.
+* **Node.js**: Entorno de ejecución.
+* **Git & GitHub**: Control de versiones.
 
- ├── e2e/              # Casos de prueba
- 
- ├── pages/            # Page Objects
- 
- ├── fixtures/         # Datos de prueba
- 
- └── support/          # Configuraciones globales
+## 📦 Cómo Ejecutar el Proyecto
 
- Tecnologías utilizadas
+1. **Instalar dependencias:**
+   ```bash
+   npm install
 
-* Cypress
-* JavaScript
-* Node.js
-* Page Object Model (POM)
-* Fixtures
-* Git & GitHub
+2. **Ejecutar en modo interactivo (Runner):**
+   ```bash  
+    npx cypress open
 
-Cómo ejecutar el proyecto
-
-- Instalar dependencias
-  
-  npm install
-  
-- Ejecutar en modo interactivo
-  
-  npx cypress open
-  
-- Ejecutar en modo headless
-  
-  npx cypress run
+4. **Ejecutar en modo headless (Consola):**
+   ```bash
+   npx cypress run
 
 
